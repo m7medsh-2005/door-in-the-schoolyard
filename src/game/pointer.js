@@ -57,7 +57,7 @@
         ghost = document.createElement("span");
         ghost.className = `drag-ghost drag-${drag.type}`;
         ghost.setAttribute("aria-hidden", "true");
-        ghost.textContent = drag.type === "map" ? "●" : "Connect here";
+        ghost.textContent = drag.type === "map" ? "●" : globalThis.CourtyardLocale.text("وصّل هنا", "Connect here");
         document.body.append(ghost);
       }
       ghost.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;

@@ -10,26 +10,28 @@
   <link rel="stylesheet" href="src/ui/styles.css">
   <link rel="stylesheet" href="src/ui/experience.css">
   <link rel="stylesheet" href="src/ui/pages.css">
+  <script src="src/ui/locale.js" defer></script>
   <script src="src/content/lessons.js" defer></script>
   <script src="src/ui/scenes.js" defer></script>
   <script src="src/game/pointer.js" defer></script>
   <script src="src/game/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#scene">Skip to the story</a>
+  <a class="skip-link" href="#scene" data-copy="skip">Skip to the story</a>
   <header class="site-head">
     <div class="shell head-inner">
       <a class="wordmark" href="#home" data-action="home">
         <span class="brand-icon" aria-hidden="true"><i></i></span>
-        <span>Yard Notebook</span>
+        <span data-copy="name">Yard Notebook</span>
       </a>
       <div class="head-tools">
-        <button class="sound-button" type="button" data-action="sound" aria-pressed="false" aria-label="Sound effects">
+        <button class="language-button" type="button" data-action="language" data-value="ar" lang="ar" aria-label="Switch to Arabic · العربية">العربية</button>
+        <button class="sound-button" type="button" data-action="sound" data-label="sound" aria-pressed="false" aria-label="Sound effects">
           <span class="icon icon-speaker" aria-hidden="true"></span><span class="sound-label">Sound off</span>
         </button>
-        <button class="notebook-button" type="button" data-action="notebook" aria-label="My notebook">
+        <button class="notebook-button" type="button" data-action="notebook" data-label="notebook" aria-label="My notebook">
           <span class="icon icon-book" aria-hidden="true"></span>
-          <span class="notebook-label">My notebook</span>
+          <span class="notebook-label" data-copy="notebook">My notebook</span>
           <span class="notebook-count" id="notebook-count" hidden></span>
         </button>
       </div>
@@ -38,8 +40,8 @@
 
   <main id="scene" tabindex="-1">
     <div id="screen"></div>
-    <nav class="trail shell" id="trail" aria-label="Adventure map"></nav>
-    <noscript><p class="noscript shell">Turn on JavaScript in your browser to play.</p></noscript>
+    <nav class="trail shell" id="trail" data-label="trail" aria-label="Adventure map"></nav>
+    <noscript><p class="noscript shell">Turn on JavaScript in your browser to play. <span lang="ar" dir="rtl">شغّل جافاسكريبت في المتصفح عشان تبدأ الحكاية.</span></p></noscript>
   </main>
   <div class="visually-hidden" id="announcer" role="status" aria-live="polite"></div>
 

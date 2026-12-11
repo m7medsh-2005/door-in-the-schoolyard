@@ -1,5 +1,14 @@
 @font-face {
   font-family: Rubik;
+  src: url("../../assets/fonts/rubik-arabic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+  font-family: Rubik;
   src: url("../../assets/fonts/rubik-latin.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 900;
@@ -74,6 +83,10 @@
   color-scheme: light;
 }
 
+:root:lang(ar) {
+  --book-serif: Rubik, Tahoma, sans-serif;
+  --mono: Rubik, Tahoma, sans-serif;
+}
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; min-block-size: 100vh; background: var(--paper); }

@@ -1,4 +1,10 @@
 .head-tools { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.language-button {
+  min-inline-size: 44px; min-block-size: 44px; padding: 5px 9px; border: 1px solid var(--line);
+  border-radius: 22px; background: var(--paper-light); color: var(--accent-ink);
+  font-family: Rubik, Tahoma, sans-serif; font-size: .9rem; font-weight: 650;
+}
+.language-button:hover { border-color: var(--accent); background: var(--accent-soft); }
 .sound-button {
   display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; gap: 8px;
   min-block-size: 44px; padding: 6px 10px; border: 1px solid transparent; border-radius: 7px;
@@ -157,7 +163,7 @@
   background: var(--gold-light);
 }
 .wire-port small { display: block; font-size: .64rem; color: var(--quiet); font-weight: 510; }
-.wire-lines { position: absolute; pointer-events: none; z-index: 2; inset: 0; }
+.wire-lines { position: absolute; pointer-events: none; z-index: 2; inset: 0; direction: ltr; }
 .wire-lines i {
   display: block; position: absolute; transform-origin: left center; block-size: 3px; border-radius: 6px;
   background: var(--accent); box-shadow: 0 0 0 1px var(--paper-light);
@@ -201,10 +207,12 @@
   .wiring-lab { padding: 9px; }
   .wire-board { gap: 18px; }
 }
-@media (max-width: 354px) {
+@media (max-width: 480px) {
   .notebook-label { display: none; }
   .notebook-button { inline-size: 44px; padding-inline: 0; }
   .notebook-count { position: absolute; inset-inline-end: -3px; inset-block-start: -4px; }
+}
+@media (max-width: 354px) {
   .wordmark { gap: 6px; font-size: .86rem; }
   .wire-board { gap: 14px; }
 }

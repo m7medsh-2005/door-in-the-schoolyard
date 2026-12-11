@@ -1,9 +1,9 @@
 (() => {
   "use strict";
 
-  const number = new Intl.NumberFormat("en").format;
-  const percent = new Intl.NumberFormat("en", { style: "percent" }).format;
-  const { before, after, lessons } = globalThis.CourtyardCourse();
+  const locale = globalThis.CourtyardLocale;
+  const { text, number, percent } = locale;
+  let { before, after, lessons } = globalThis.CourtyardCourse(locale.language);
   const { html, getFilm, coverMedia, fieldBook, reemNote, sceneVisual, routeIcon, practiceDesk, taskSheet } = globalThis.CourtyardScenes;
   const screen = document.querySelector("#screen");
   const trail = document.querySelector("#trail");
@@ -189,13 +189,13 @@
     const resume = continuePlace();
     return `<section class="hero shell" aria-labelledby="story-title">
       <header class="hero-title">
-        ${eyebrow("Interactive story · Grade 4")}
-        <h1 id="story-title" tabindex="-1">The Door <em>in the</em> <span>Schoolyard</span></h1>
+        ${eyebrow(text("حكاية تفاعلية · رابع ابتدائي", "Interactive story · Grade 4"))}
+        <h1 id="story-title" tabindex="-1">${text("باب", "The Door")} <em>${text("في نصّ", "in the")}</em> <span>${text("الحوش", "Schoolyard")}</span></h1>
       </header>
       <div class="photo-mount">${coverMedia(photoSplit)}</div>
       <div class="hero-launch">
-        ${reemNote("I found our old door in a photo. Why is its spot in the middle of today's soccer field?")}
-        ${button("start", resume ? "Keep exploring" : "Start the adventure")}
+        ${reemNote(text("لقيت صورة للباب القديم. إزاي مكانه دلوقتي في نصّ الملعب؟", "I found our old door in a photo. Why is its spot in the middle of today's soccer field?"))}
+        ${button("start", resume ? text("كمّل المغامرة", "Keep exploring") : text("ابدأ المغامرة", "Start the adventure"))}
       </div>
     </section>`;
   }
@@ -209,11 +209,11 @@
   }
 
   function countText(count, total) {
-    return `${number(count)} of ${number(total)}`;
+    return text(`${number(count)} من ${number(total)}`, `${number(count)} of ${number(total)}`);
   }
 
   function practiceLabel(type) {
-    return type === "before" ? "Opening practice" : "Library practice";
+    return type === "before" ? text("بروفة البداية", "Opening practice") : text("بروفة المكتبة", "Library practice");
   }
 
   function kindScore(kind) {
@@ -235,27 +235,27 @@
     const finished = lesson.routes.map((_, i) => finishedRoute(index, i));
     const stage = sceneVisual(lesson.visual, null, input, null, finished.some(Boolean));
     return `<section class="lesson-hub play-layout shell theme-${lesson.theme}">
-       <div class="hub-intro">${eyebrow(`Lesson ${countText(index + 1, lessons.length)} · ${lesson.subject}`)}
+       <div class="hub-intro">${eyebrow(`${text("الدرس", "Lesson")} ${countText(index + 1, lessons.length)} · ${lesson.subject}`)}
        ${heading(lesson.title)}
        <p class="context">${html(lesson.setup)}</p>
        ${reemNote(lesson.reem)}
        </div>
        ${stage}
        <div class="route-picker">
-         <h2 id="route-picker-title">${finished.every(Boolean) ? "Ways you tried" :
-           finished.some(Boolean) ? "Try the other way" :
-           "How do you want to start?"}</h2>
+         <h2 id="route-picker-title">${finished.every(Boolean) ? text("طرق جرّبتها", "Ways you tried") :
+           finished.some(Boolean) ? text("جرّب الطريقة التانية", "Try the other way") :
+           text("تحب تبدأ بإيه؟", "How do you want to start?")}</h2>
          <div class="route-list" role="group" aria-labelledby="route-picker-title">
            ${lesson.routes.map((route, i) => `<button type="button" data-action="route" data-value="${i}" class="route-card desk-${route.kind}">
              ${routeIcon(route.kind)}
              <span class="route-copy"><strong>${html(route.title)}</strong><small>${html(route.description)}</small></span>
-             ${finished[i] ? `<span class="route-tag route-checked">Completed</span>` :
-             suggestion === i && !finished.some(Boolean) ? `<span class="route-tag">Reem's pick</span>` : ""}
+             ${finished[i] ? `<span class="route-tag route-checked">${text("اكتملت", "Completed")}</span>` :
+             suggestion === i && !finished.some(Boolean) ? `<span class="route-tag">${text("اقتراح ريم", "Reem's pick")}</span>` : ""}
              <i class="button-arrow" aria-hidden="true"></i>
            </button>`).join("")}
          </div>
        ${finished.every(Boolean) ?
-         `<div class="play-actions">${button(progress.lessons[index].applied ? "show-reward" : "transfer", progress.lessons[index].applied ? "See your exhibit clue" : "Try a new challenge")}</div>` : ""}
+         `<div class="play-actions">${button(progress.lessons[index].applied ? "show-reward" : "transfer", progress.lessons[index].applied ? text("شوف دليل المعرض", "See your exhibit clue") : text("جرّب موقف جديد", "Try a new challenge"))}</div>` : ""}
        </div>
      </section>`;
   }
@@ -266,17 +266,17 @@
     const other = place.route === 0 ? 1 : 0;
     const both = finishedRoute(index, other);
     return activityLayout(
-      `<div class="desk-label">${routeIcon(lesson.routes[place.route].kind)}<span>${both ? "Both ways completed" : "First way completed"}</span></div>
-       ${heading(both ? "Try a new challenge" : "Ready to try the other way?")}
-       <p class="context">${both ? "Use what you've learned to help Reem with one more task." :
-         "Try both ways to unlock the challenge that earns your exhibit clue."}</p>
-       ${reemNote(both ? "Let's see where else we can use what we found." :
-         `This time we'll try “${lesson.routes[other].title}.”`)}
+      `<div class="desk-label">${routeIcon(lesson.routes[place.route].kind)}<span>${both ? text("جرّبت الطريقتين", "Both ways completed") : text("جرّبت الطريقة الأولى", "First way completed")}</span></div>
+       ${heading(both ? text("جرّب موقف جديد", "Try a new challenge") : text("جاهز للطريقة التانية؟", "Ready to try the other way?"))}
+       <p class="context">${both ? text("استخدم اللي اتعلمته عشان تساعد ريم في مهمة كمان.", "Use what you've learned to help Reem with one more task.") :
+         text("بعد ما تجرّب الطريقتين هيفتح لك تحدّي صغير عشان تجمع دليل المعرض.", "Try both ways to unlock the challenge that earns your exhibit clue.")}</p>
+       ${reemNote(both ? text("خلّينا نشوف نقدر نستخدم اللي لقيناه فين تاني.", "Let's see where else we can use what we found.") :
+         text(`المرة دي هنجرب «${lesson.routes[other].title}».`, `This time we'll try “${lesson.routes[other].title}.”`))}
        <div class="play-actions">
          ${both ?
-           button(progress.lessons[index].applied ? "show-reward" : "transfer", progress.lessons[index].applied ? "See your exhibit clue" : "Open the next challenge") :
-           button("route", "Try the other way", { value: other })}
-         ${button("show-lesson", "Lesson choices", { primary: false, value: index })}
+           button(progress.lessons[index].applied ? "show-reward" : "transfer", progress.lessons[index].applied ? text("شوف دليل المعرض", "See your exhibit clue") : text("افتح التحدّي الجديد", "Open the next challenge")) :
+           button("route", text("جرّبها بطريقة تانية", "Try the other way"), { value: other })}
+         ${button("show-lesson", text("طرق الدرس", "Lesson choices"), { primary: false, value: index })}
        </div>`,
       sceneVisual(lesson.visual, null, input, null, true), `route-done desk-${lesson.routes[place.route].kind}`
     );
@@ -286,32 +286,33 @@
     const index = place.lesson;
     const lesson = lessons[index];
     return activityLayout(
-      `<p class="clue-earned"><span aria-hidden="true">✓</span>Clue added to your notebook!</p>
+      `<p class="clue-earned"><span aria-hidden="true">✓</span>${text("الدليل دخل كراستك!", "Clue added to your notebook!")}</p>
         ${heading(lesson.evidence)}
         <p class="context">${html(lesson.reward)}</p>
         ${reemNote(lesson.bridge)}
-        <div class="play-actions">${button("next-lesson", index === lessons.length - 1 ? "Open the exhibit" : "Keep going")}
-          ${button("notebook", "See my notebook", { primary: false })}</div>`,
+        <div class="play-actions">${button("next-lesson", index === lessons.length - 1 ? text("افتح المعرض", "Open the exhibit") : text("كمّل الطريق", "Keep going"))}
+          ${button("notebook", text("شوف كراستي", "See my notebook"), { primary: false })}</div>`,
       sceneVisual(lesson.visual, null, input, null, true), `reward-page theme-${lesson.theme}`
     );
   }
 
   const scoreExamples = [
-    "You matched the shelf photo to the window on your first try.",
-    "Your directions helped your classmate find the photo file on your first try.",
-    "You put the sign test in order on your first try.",
-    "On your first try, you picked the font more people could read."
+    ["طابقت صورة الرفّ مع الشباك على الخريطة من أول مرة.", "You matched the shelf photo to the window on your first try."],
+    ["وصفت مكان ملف الصور وخليت زميلك يلاقيه من أول مرة.", "Your directions helped your classmate find the photo file on your first try."],
+    ["رتّبت تجربة بطاقة الوصف من أول مرة.", "You put the sign test in order on your first try."],
+    ["قارنت نتيجتين واخترت الخط اللي ساعد زوّار أكتر من أول مرة.", "On your first try, you picked the font more people could read."]
   ];
 
   function scoreTicket(type) {
     const total = type === "before" ? before.length : after.length;
     const correct = passed(type);
     const repaired = progress[type].repaired.filter(Boolean).length;
+    const repairLabel = repaired === 1 ? "قرار واحد" : repaired === 2 ? "قرارين" : `${number(repaired)} قرارات`;
     return `<div class="score-ticket">
       <span>${practiceLabel(type)}</span>
       <strong><bdi>${percent(correct / total)}</bdi></strong>
-      <p>${countText(correct, total)} correct on the first try</p>
-      ${repaired ? `<small>${`You fixed ${number(repaired)} ${repaired === 1 ? "answer" : "answers"} on another try.`}</small>` : ""}
+      <p>${countText(correct, total)} ${text("قرارات صح من أول مرة", "correct on the first try")}</p>
+      ${repaired ? `<small>${text(`صلّحت ${repairLabel} بعد التجربة.`, `You fixed ${number(repaired)} ${repaired === 1 ? "answer" : "answers"} on another try.`)}</small>` : ""}
     </div>`;
   }
 
@@ -322,23 +323,23 @@
     const retry = signals.indexOf(false);
     const revisit = after[retry]?.prompt;
     const line = ending ?
-      good === -1 ? "You can open your notebook to try the practice again." : scoreExamples[good] :
-      passed("before") >= 2 ? "I'll suggest a place to start. You get to choose which way to play." :
-      "I'll show you a quick example in each scene. Let's try it together.";
-    const stage = `<aside class="visual-card report-card" aria-label="My practice results">
+      good === -1 ? text("تقدر تفتح البروفة من كراستك وتجرّب تاني.", "You can open your notebook to try the practice again.") : text(...scoreExamples[good]) :
+      passed("before") >= 2 ? text("هقترح عليك بداية، وإنت تختار تحب تبدأ بإيه.", "I'll suggest a place to start. You get to choose which way to play.") :
+      text("هوريك مثال صغير في كل مشهد. تعالى نجرّبه سوا.", "I'll show you a quick example in each scene. Let's try it together.");
+    const stage = `<aside class="visual-card report-card" aria-label="${text("نتيجتي في البروفة", "My practice results")}">
       ${scoreTicket("before")}${ending ? scoreTicket("after") : ""}
     </aside>`;
     return `<section class="play-layout score-page shell">
-      <header class="score-summary">${eyebrow(ending ? "Last page of the notebook" : "Notebook · Your result")}
-        ${heading(ending ? "The exhibit is open!" : "You've finished the opening practice")}
-        <p class="context">${ending ? "A visitor followed your arrow to the old doorstep. You tried those skills again in the library." :
-          "Reem can suggest a way to start or show an example if you need one."}</p>
+      <header class="score-summary">${eyebrow(ending ? text("آخر صفحة في الكراسة", "Last page of the notebook") : text("الكراسة · نتيجتك", "Notebook · Your result"))}
+        ${heading(ending ? text("المعرض اتفتح!", "The exhibit is open!") : text("بروفة البداية خلصت", "You've finished the opening practice"))}
+        <p class="context">${ending ? text("زائرة مشيت ورا سهمك لحدّ عتبة المدرسة القديمة، وإنت جرّبت نفس المهارات تاني في المكتبة.", "A visitor followed your arrow to the old doorstep. You tried those skills again in the library.") :
+          text("ريم تقدر تقترح عليك طريقة تبدأ بيها أو توريك مثال لو احتجته.", "Reem can suggest a way to start or show an example if you need one.")}</p>
       </header>
       <div class="score-spread">${stage}<div class="score-reflection">${reemNote(line)}
-        ${ending && revisit ? `<p class="review-caption">${`You can retry “${html(revisit)}” from your notebook.`}</p>` : ""}
+        ${ending && revisit ? `<p class="review-caption">${text(`تقدر ترجع تجرّب «${html(revisit)}» من كراستك.`, `You can retry “${html(revisit)}” from your notebook.`)}</p>` : ""}
         <div class="play-actions">${ending ?
-          button("notebook", "Open the exhibit notebook") + button("ending", "Back to the exhibit", { primary: false }) :
-          button("show-lesson", "Open the first lesson", { value: 0 })}</div>
+          button("notebook", text("افتح كراسة المعرض", "Open the exhibit notebook")) + button("ending", text("ارجع للمعرض", "Back to the exhibit"), { primary: false }) :
+          button("show-lesson", text("افتح أول درس", "Open the first lesson"), { value: 0 })}</div>
       </div></div>
     </section>`;
   }
@@ -346,16 +347,16 @@
   function endingPage() {
     const revealed = progress.revealedEnding;
     return activityLayout(
-      `${eyebrow("Exhibit day")}
-        ${heading("The old school doorstep")}
+      `${eyebrow(text("يوم المعرض", "Exhibit day"))}
+        ${heading(text("أول خطوة جوّه المدرسة زمان", "The old school doorstep"))}
         <p class="context">${revealed ?
-          "The photo lines up with the old wall. Now you can see how much bigger the yard is today." :
-          "A visitor followed the arrow to the chalk line. Reem held up the old photo to line it up with the yard."}</p>
-        ${reemNote(revealed ? "Yes! You're standing where the doorstep used to be." :
-          "Let's hold the photo by the line and find the old door.")}
+          text("لما الصورة ركبت على الخريطة، ظهر مكان السور القديم والمساحة اللي اتضافت للحوش بعدين.", "The photo lines up with the old wall. Now you can see how much bigger the yard is today.") :
+          text("زائرة مشيت ورا السهم ووقفت عند الخط المرسوم بالطباشير. ريم رفعت الصورة القديمة عشان تطابقها مع الحوش.", "A visitor followed the arrow to the chalk line. Reem held up the old photo to line it up with the yard.")}</p>
+        ${reemNote(revealed ? text("أيوه. إنتِ واقفة في نفس مكان عتبة الباب.", "Yes! You're standing where the doorstep used to be.") :
+          text("تعالى نحط الصورة قدّام الخط ونشوف الباب كان فين.", "Let's hold the photo by the line and find the old door."))}
         <div class="play-actions">
-          ${revealed ? button("start-after", isDone("after") ? "See your library result" : "Start library practice") :
-            button("reveal-ending", "Line up the photo")}
+          ${revealed ? button("start-after", isDone("after") ? text("شوف نتيجة المكتبة", "See your library result") : text("افتح بروفة المكتبة", "Start library practice")) :
+            button("reveal-ending", text("طابِق الصورة", "Line up the photo"))}
         </div>`,
       fieldBook(revealed, true), "ending-page"
     );
@@ -365,7 +366,7 @@
   const position = (key) => place.replay ? place.step : progress[key].step;
 
   function optionButtons(task) {
-    return `<div class="answer-options" role="group" aria-label="Choices">
+    return `<div class="answer-options" role="group" aria-label="${text("الاختيارات", "Choices")}">
       ${task.options.map((option) => {
         const chosen = input.choice === option.id;
         const result = chosen && outcome ? outcome.correct ? " is-right" : " needs-review" : "";
@@ -380,18 +381,18 @@
   function ordering(task) {
     const picked = input.order;
     return `<div class="order-control">
-      <div class="order-source" role="group" aria-label="Cards to put in order">
+      <div class="order-source" role="group" aria-label="${text("بطاقات الترتيب", "Cards to put in order")}">
         ${task.options.map((item) => `<button type="button" class="order-card" data-action="order-add" data-value="${item.id}"
           ${picked.includes(item.id) || outcome?.correct ? "disabled" : ""}>${html(item.label)}</button>`).join("")}
       </div>
-      <ol class="order-picked" aria-label="Your order">
+      <ol class="order-picked" aria-label="${text("ترتيبك", "Your order")}">
         ${task.answer.map((_, index) => {
           const item = task.options.find((option) => option.id === picked[index]);
           return `<li><span>${number(index + 1)}</span>
             ${item ? `<button type="button" class="order-chosen" data-action="order-remove" data-value="${item.id}"
-              aria-label="${`Remove ${html(item.label)} from the order`}" ${outcome?.correct ? "disabled" : ""}>
+              aria-label="${text(`شيل من الترتيب ${html(item.label)}`, `Remove ${html(item.label)} from the order`)}" ${outcome?.correct ? "disabled" : ""}>
               <span>${html(item.label)}</span><i aria-hidden="true">×</i></button>` :
-              `<em>Choose a card</em>`}
+              `<em>${text("اختار بطاقة", "Choose a card")}</em>`}
           </li>`;
         }).join("")}
       </ol>
@@ -404,7 +405,7 @@
       return `<label class="match-row ${outcome ? input.matches[index] === row.answer ? "match-good" : "match-review" : ""}">
         <span>${html(row.label)}</span>
         <select data-row="${index}" ${selected ? `title="${html(selected.label)}"` : ""} ${outcome?.correct ? "disabled" : ""}>
-          <option value="">Choose…</option>
+          <option value="">${text("اختار…", "Choose…")}</option>
           ${task.options.map((option) => `<option value="${option.id}" ${input.matches[index] === option.id ? "selected" : ""}>${html(option.label)}</option>`).join("")}
         </select>
         ${selected?.label.length > 34 ? `<small class="match-choice" aria-hidden="true">${html(selected.label)}</small>` : ""}
@@ -413,8 +414,8 @@
   }
 
   function wires(task) {
-    return `<div class="wiring-lab" aria-label="Device wiring board">
-      <p class="lab-instructions">Drag a wire to a device, or tap a task and then the device.</p>
+    return `<div class="wiring-lab" aria-label="${text("لوحة توصيل أجهزة الركن", "Device wiring board")}">
+      <p class="lab-instructions">${text("اسحب طرف السلك للجهاز، أو اضغط على الطرف وبعدين الجهاز.", "Drag a wire to a device, or tap a task and then the device.")}</p>
       <div class="wire-board">
         <div class="wire-lines" aria-hidden="true"></div>
         <div class="wire-column">
@@ -463,7 +464,7 @@
     input.wirePort = null;
     outcome = null;
     render();
-    announcer.textContent = `Wire connected for ${task.rows[index].label}.`;
+    announcer.textContent = text(`اتوصّل السلك عند ${task.rows[index].label}.`, `Wire connected for ${task.rows[index].label}.`);
     keepFocus(ready(task) ? "submit" : "wire-port", ready(task) ? undefined : String(index));
     playEffect("paper");
   }
@@ -478,15 +479,15 @@
       playEffect("paper");
     } else {
       const tips = [
-        "Try opening the system menu first.",
-        "Choose Restart from the menu.",
-        "The computer is working. Open the saved slideshow."
+        ["جرّب تفتح قائمة النظام الأول.", "Try opening the system menu first."],
+        ["اختار إعادة التشغيل من القائمة.", "Choose Restart from the menu."],
+        ["الجهاز اشتغل. افتح العرض المحفوظ.", "The computer is working. Open the saved slideshow."]
       ];
       input.repairNote = tips[step] || "";
     }
     outcome = null;
     render();
-    announcer.textContent = input.repairNote || "The preview changed.";
+    announcer.textContent = input.repairNote ? text(...input.repairNote) : text("المعاينة اتحدّثت.", "The preview changed.");
     keepFocus(ready(task) ? "submit" : "repair-step", ready(task) ? undefined : task.answer[input.order.length]);
   }
 
@@ -494,10 +495,10 @@
     return `<div class="bar-controls">${task.labels.map((label, index) =>
       `<div class="bar-control">
         <strong>${html(label)}</strong>
-        <button type="button" data-action="bar-down" data-value="${index}" aria-label="${`Lower the ${html(label)} bar`}"
+        <button type="button" data-action="bar-down" data-value="${index}" aria-label="${text(`قلّل عمود ${html(label)}`, `Lower the ${html(label)} bar`)}"
           ${input.bars[index] === 0 || outcome?.correct ? "disabled" : ""}>−</button>
         <output>${number(input.bars[index])}</output>
-        <button type="button" data-action="bar-up" data-value="${index}" aria-label="${`Raise the ${html(label)} bar`}"
+        <button type="button" data-action="bar-up" data-value="${index}" aria-label="${text(`زوّد عمود ${html(label)}`, `Raise the ${html(label)} bar`)}"
           ${input.bars[index] === task.max || outcome?.correct ? "disabled" : ""}>+</button>
       </div>`).join("")}</div>`;
   }
@@ -518,13 +519,13 @@
   }
 
   const starter = {
-    choice: "Start with what you need to do. Which choice gets you there?",
-    spot: "Pick a landmark in the clue and find it on the map.",
-    order: "Choose the step that has to happen first.",
-    match: "Read the first request and pick something that can do it.",
-    bars: "Count the visitors who arrived in each round, then raise the bar.",
-    wire: "Pick a task and wire it to the device that does it.",
-    repair: "Check what stopped moving before you press a button."
+    choice: ["ابدأ من المطلوب في السؤال وجرّب أنهي اختيار يوصلك له.", "Start with what you need to do. Which choice gets you there?"],
+    spot: ["خد أقرب علامة في الوصف ودور عليها في الخريطة.", "Pick a landmark in the clue and find it on the map."],
+    order: ["اختار أول خطوة لازم تحصل عشان الباقي ينفع.", "Choose the step that has to happen first."],
+    match: ["اقرأ أول طلب واختار حاجة تعمل المطلوب فيه.", "Read the first request and pick something that can do it."],
+    bars: ["عدّ اللي وصلوا في كل جولة وبعدين زوّد مربعات العمود.", "Count the visitors who arrived in each round, then raise the bar."],
+    wire: ["اختار طرف من جنب الطلب، ووصلّه بالجهاز اللي ينفّذه.", "Pick a task and wire it to the device that does it."],
+    repair: ["خلّينا نشوف إيه اللي ثابت قبل ما نختار أول زر.", "Check what stopped moving before you press a button."]
   };
 
   function guide(task, practice) {
@@ -534,11 +535,11 @@
     const autoHint = !practice && base > 1 && base < before.length;
     const showExample = input.help ?? autoExample;
     return `<div class="guide">
-      ${autoHint && !outcome ? `<p class="starter-cue">${html(starter[task.type])}</p>` : ""}
+      ${autoHint && !outcome ? `<p class="starter-cue">${html(text(...starter[task.type]))}</p>` : ""}
       <details id="task-guide" ${showExample ? "open" : ""}>
         <summary>
           <span class="reem-avatar" aria-hidden="true"><img src="assets/images/reem.webp" alt=""></span>
-          Ask Reem for a hint
+          ${text("ساعديني يا ريم", "Ask Reem for a hint")}
         </summary>
         <p>${html(task.hint)}</p>
       </details>
@@ -549,25 +550,25 @@
     if (!outcome) return "";
     return `<div class="feedback ${outcome.correct ? "is-right" : "needs-review"}">
       <div class="feedback-label"><span aria-hidden="true">${outcome.correct ? "✓" : "↻"}</span>
-        <strong>${outcome.correct ? "That worked!" : "See what happened"}</strong></div><p>${html(outcome.text)}</p>
+        <strong>${outcome.correct ? text("الاختيار اشتغل", "That worked!") : text("بصّ على اللي حصل", "See what happened")}</strong></div><p>${html(outcome.text)}</p>
     </div>`;
   }
 
   function taskActions(task, practice) {
     if (outcome?.correct) {
-      return `<div class="play-actions">${button("next-task", place.page === "transfer" ? "Save the clue" : "Continue")}</div>`;
+      return `<div class="play-actions">${button("next-task", place.page === "transfer" ? text("ثبّت الدليل في الكراسة", "Save the clue") : text("كمّل", "Continue"))}</div>`;
     }
     if (outcome) {
-      return `<div class="play-actions">${button("retry", "Try again")}${practice ? button("next-task", "Keep going", { primary: false }) : ""}</div>`;
+      return `<div class="play-actions">${button("retry", text("جرّب تاني", "Try again"))}${practice ? button("next-task", text("كمّل البروفة", "Keep going"), { primary: false }) : ""}</div>`;
     }
     const labels = {
-      order: "Check the order",
-      match: "Check the matches",
-      wire: "Test the wires",
-      bars: "Check the bars",
-      repair: "Test the slideshow"
+      order: ["شغّل الترتيب", "Check the order"],
+      match: ["جرّب التوصيلات", "Check the matches"],
+      wire: ["جرّب التوصيلات", "Test the wires"],
+      bars: ["ثبّت الأعمدة", "Check the bars"],
+      repair: ["اختبر العرض", "Test the slideshow"]
     };
-    const label = labels[task.type] || "Check my choice";
+    const label = text(...(labels[task.type] || ["ثبّت الاختيار", "Check my choice"]));
     return `<div class="play-actions">${button("submit", label, { disabled: !ready(task) })}</div>`;
   }
 
@@ -580,14 +581,14 @@
     if (practice) {
       const items = practice === "before" ? before : after;
       label = practiceLabel(practice);
-      steps = smallProgress(position(practice) + 1, items.length, "Decision");
+      steps = smallProgress(position(practice) + 1, items.length, text("قرار", "Decision"));
     } else if (place.page === "transfer") {
-      label = `New challenge · ${chapter.subject}`;
+      label = `${text("موقف جديد", "New challenge")} · ${chapter.subject}`;
     } else {
       const route = chapter.routes[place.route];
       const index = place.replay ? place.step : progress.lessons[place.lesson].routes[place.route];
       label = route.title;
-      steps = smallProgress(index + 1, route.tasks.length, "Activity");
+      steps = smallProgress(index + 1, route.tasks.length, text("نشاط", "Activity"));
     }
     const kind = place.page === "route" ? chapter.routes[place.route].kind : practiceDesk(task);
     return taskSheet(kind, {
@@ -596,7 +597,7 @@
       context: task.context && task.preview !== "message" ? `<p class="context">${html(task.context)}</p>` : "",
       visual: sceneVisual(task.preview, task, input, outcome),
       response: `${taskControl(task)}${feedback()}<div class="task-footer">${guide(task, practice)}${taskActions(task, practice)}</div>`,
-      back: place.page === "route" ? `<button type="button" data-action="show-lesson" data-value="${place.lesson}" class="text-button">Back to lesson choices</button>` : ""
+      back: place.page === "route" ? `<button type="button" data-action="show-lesson" data-value="${place.lesson}" class="text-button">${text("ارجع لطرق الدرس", "Back to lesson choices")}</button>` : ""
     });
   }
 
@@ -605,32 +606,32 @@
       Number.isInteger(place.lesson) ? place.lesson + 1 :
       ["ending", "after", "after-score"].includes(place.page) ? lessons.length + 1 : -1;
     const stops = [
-      { label: "Practice", value: "before", open: true, complete: isDone("before"), icon: "start" },
+      { label: text("البروفة", "Practice"), value: "before", open: true, complete: isDone("before"), icon: "start" },
       ...lessons.map((lesson, index) => ({
         label: lesson.trail, value: index, open: allowedLesson(index), complete: progress.lessons[index].applied,
         icon: lesson.theme
       })),
-      { label: "Exhibit", value: "ending", open: exhibitionReady(), complete: isDone("after"), icon: "finish" }
+      { label: text("المعرض", "Exhibit"), value: "ending", open: exhibitionReady(), complete: isDone("after"), icon: "finish" }
     ];
     const home = place.page === "home";
     const expanded = trail.querySelector("details")?.open;
-    const title = "Adventure map";
+    const title = text("خريطة الرحلة", "Adventure map");
     const collected = lessonDone();
     const next = stops.findIndex((stop) => stop.open && !stop.complete);
     const count = `<span class="trail-count">
-      ${countText(collected, lessons.length)} clues
+      ${countText(collected, lessons.length)} ${text("أدلة", "clues")}
       <span class="trail-meter" aria-hidden="true">${lessons.map((_, i) =>
         `<i${i < collected ? ' class="has-clue"' : ""}></i>`).join("")}</span>
     </span>`;
     const missions = {
-      start: "Get ready",
-      survey: "Find the door",
-      devices: "Wire the exhibit",
-      systems: "Make a sign",
-      access: "Help visitors",
-      trouble: "Fix the screen",
-      data: "Place the arrow",
-      finish: "Open the exhibit"
+      start: text("حضّر كراستك", "Get ready"),
+      survey: text("دوّر على الباب", "Find the door"),
+      devices: text("وصّل الأجهزة", "Wire the exhibit"),
+      systems: text("اكتب اللوحة", "Make a sign"),
+      access: text("ساعد الزوّار", "Help visitors"),
+      trouble: text("صلّح الشاشة", "Fix the screen"),
+      data: text("ثبّت السهم", "Place the arrow"),
+      finish: text("افتح المعرض", "Open the exhibit")
     };
     const list = `<ol class="trail-stops">${stops.map((stop, index) => {
       const label = home ? missions[stop.icon] : stop.label;
@@ -638,7 +639,7 @@
         <button type="button" class="trail-stop ${stop.complete ? "trail-complete" : ""} ${current === index ? "trail-active" : ""} ${home && next === index ? "trail-next" : ""}"
           data-action="trail" data-value="${stop.value}" ${stop.open ? "" : "disabled"}
           ${current === index ? 'aria-current="step"' : ""}
-          ${stop.complete ? `aria-label="${html(label)}, completed"` : ""}>
+          ${stop.complete ? `aria-label="${html(label)}${text("، اكتملت", ", completed")}"` : ""}>
           <span class="trail-dot" aria-hidden="true">
             ${stop.complete ? '<b class="trail-tick">✓</b>' : `<i class="trail-icon trail-${stop.icon}"></i>`}
             ${stop.open ? "" : '<i class="trail-lock"></i>'}
@@ -654,7 +655,7 @@
           ${list}
           <figure class="trail-plan">
             <img src="assets/images/yard.webp" width="1125" height="763" alt="" loading="lazy" decoding="async">
-            <figcaption>Schoolyard plan</figcaption>
+            <figcaption>${text("مخطّط الحوش", "Schoolyard plan")}</figcaption>
           </figure>
         </div>` :
       `<details${expanded ? " open" : ""}>
@@ -681,23 +682,23 @@
 
   function renderNotebook() {
     const scores = `<div class="notebook-scores">
-      ${isDone("before") ? `<div>${scoreTicket("before")}${button("review", "Repeat opening practice", { primary: false, value: "before" })}</div>` : ""}
-      ${isDone("after") ? `<div>${scoreTicket("after")}${button("review", "Repeat library practice", { primary: false, value: "after" })}</div>` : ""}
+      ${isDone("before") ? `<div>${scoreTicket("before")}${button("review", text("جرّب البروفة تاني", "Repeat opening practice"), { primary: false, value: "before" })}</div>` : ""}
+      ${isDone("after") ? `<div>${scoreTicket("after")}${button("review", text("جرّب بروفة المكتبة تاني", "Repeat library practice"), { primary: false, value: "after" })}</div>` : ""}
     </div>`;
     notebookContent.innerHTML = `<div class="notebook-head">
-      <div>${eyebrow("Exhibit notebook")}<h2 id="notebook-title" tabindex="-1">${confirmReset ? "Start over?" : "The clues you've collected"}</h2></div>
-      <button type="button" class="close-dialog" data-action="close-notebook" aria-label="Close the notebook">×</button>
+      <div>${eyebrow(text("كراسة المعرض", "Exhibit notebook"))}<h2 id="notebook-title" tabindex="-1">${confirmReset ? text("نبدأ من جديد؟", "Start over?") : text("الأدلّة اللي جمعتها", "The clues you've collected")}</h2></div>
+      <button type="button" class="close-dialog" data-action="close-notebook" aria-label="${text("اقفل الكراسة", "Close the notebook")}">×</button>
     </div>
     ${confirmReset ?
-      `<p>Starting over clears the notebook in this browser so you can play a fresh story.</p>
-       <div class="play-actions">${button("reset", "Start over")}${button("cancel-reset", "Back to my notebook", { primary: false })}</div>` :
+      `<p>${text("لو بدأت من الأول، الكراسة هتتمسح من المتصفح وتاخد صفحة جديدة.", "Starting over clears the notebook in this browser so you can play a fresh story.")}</p>
+       <div class="play-actions">${button("reset", text("ابدأ من الأول", "Start over"))}${button("cancel-reset", text("ارجع للكراسة", "Back to my notebook"), { primary: false })}</div>` :
       `<ul class="evidence-list">${lessons.map((lesson, i) => `<li>
          <span class="evidence-mark ${progress.lessons[i].applied ? "evidence-done" : ""}" aria-hidden="true">${progress.lessons[i].applied ? "✓" : number(i + 1)}</span>
          <span><strong>${html(lesson.evidence)}</strong><small>${html(lesson.subject)}</small></span>
-         ${progress.lessons[i].applied ? `<button class="text-button" type="button" data-action="open-evidence" data-value="${i}">Open</button>` : ""}
+         ${progress.lessons[i].applied ? `<button class="text-button" type="button" data-action="open-evidence" data-value="${i}">${text("افتح", "Open")}</button>` : ""}
        </li>`).join("")}</ul>
        ${isDone("before") ? scores : ""}
-       ${progress.resume ? `<button type="button" class="text-button reset-link" data-action="confirm-reset">Start over</button>` : ""}`}`;
+       ${progress.resume ? `<button type="button" class="text-button reset-link" data-action="confirm-reset">${text("ابدأ من الأول", "Start over")}</button>` : ""}`}`;
   }
 
   function openNotebook() {
@@ -720,16 +721,21 @@
     if (task.type === "match" || task.type === "wire") {
       const misses = task.rows.filter((row, i) => input.matches[i] !== row.answer);
       return { correct: misses.length === 0, text: misses.length ?
-        `${countText(task.rows.length - misses.length, task.rows.length)} correct. Check “${misses[0].label}.”` : task.success };
+        text(`${countText(task.rows.length - misses.length, task.rows.length)} اختيارات صح. راجع «${misses[0].label}».`,
+          `${countText(task.rows.length - misses.length, task.rows.length)} correct. Check “${misses[0].label}.”`) : task.success };
     }
     if (task.type === "order" || task.type === "repair") {
       const index = task.answer.findIndex((id, i) => id !== input.order[i]);
       return { correct: index === -1, text: index === -1 ? task.success :
-        `Check step ${number(index + 1)}. What needs to happen at that point?` };
+        text(`الترتيب وقف عند الخطوة ${number(index + 1)}. شوف إيه اللي محتاج يحصل في المكان ده الأول.`,
+          `Check step ${number(index + 1)}. What needs to happen at that point?`) };
     }
     if (task.type === "bars") {
       const correct = task.answer.every((value, i) => value === input.bars[i]);
-      return { correct, text: correct ? task.success : "The bar counts visitors who arrived without asking. Add both rounds for each location." };
+      return { correct, text: correct ? task.success : text(
+        "العمود بيعدّ اللي وصلوا من غير سؤال. اجمع نتيجتي المكان من الجولتين.",
+        "The bar counts visitors who arrived without asking. Add both rounds for each location."
+      ) };
     }
     const correct = input.choice === task.answer;
     const picked = task.options.find((item) => item.id === input.choice);
@@ -815,7 +821,7 @@
 
   function updateSoundControl() {
     soundButton.setAttribute("aria-pressed", String(progress.sound));
-    soundButton.querySelector(".sound-label").textContent = progress.sound ? "Sound on" : "Sound off";
+    soundButton.querySelector(".sound-label").textContent = progress.sound ? text("الصوت شغّال", "Sound on") : text("الصوت مقفول", "Sound off");
   }
 
   function playEffect(name, requested = false) {
@@ -839,22 +845,25 @@
     if (!film || mediaDialog.open) return;
     mediaContent.innerHTML = `<div class="media-head">
       <h2 id="media-title" tabindex="-1">${html(film.title)}</h2>
-      <button type="button" class="close-dialog" data-action="close-media" aria-label="Close the video">×</button>
+      <button type="button" class="close-dialog" data-action="close-media" aria-label="${text("اقفل الفيديو", "Close the video")}">×</button>
     </div>
     <video controls playsinline preload="metadata" poster="assets/images/${film.poster}.webp">
       <source src="assets/video/${film.file}.mp4" type="video/mp4">
-      <a href="assets/video/${film.file}.mp4">Open the video file</a>
+      <a href="assets/video/${film.file}.mp4">${text("افتح ملف الفيديو", "Open the video file")}</a>
     </video>
-    <details class="film-transcript"><summary>Read about the video</summary><p>${html(film.transcript)}</p></details>
-    <a class="media-sources" href="docs/media-credits.txt" target="_blank" rel="noopener">Media credits</a>`;
+    <details class="film-transcript"><summary>${text("اقرأ اللي في الفيديو", "Read about the video")}</summary><p>${html(film.transcript)}</p></details>
+    <a class="media-sources" href="docs/${text("media-credits-ar.txt", "media-credits.txt")}" target="_blank" rel="noopener">${text("مصادر الصور والمقاطع", "Media credits")}</a>`;
     lastSound?.pause();
     mediaDialog.showModal();
     mediaDialog.querySelector("h2").focus();
     const video = mediaDialog.querySelector("video");
     if (typeof VTTCue === "function") {
-      const track = video.addTextTrack("captions", "English", "en");
-      for (const [start, end, line] of film.captions) track.addCue(new VTTCue(start, end, line));
-      track.mode = "showing";
+      const first = locale.language;
+      for (const language of [first, first === "ar" ? "en" : "ar"]) {
+        const track = video.addTextTrack("captions", language === "ar" ? "العربية" : "English", language);
+        for (const [start, end, line] of getFilm(key, language).captions) track.addCue(new VTTCue(start, end, line));
+        track.mode = language === first ? "showing" : "disabled";
+      }
     }
     video.play().catch(() => {});
   }
@@ -877,6 +886,15 @@
     const index = Number(value);
     switch (action) {
       case "home": jump({ page: "home" }); break;
+      case "language":
+        if (locale.select(value)) {
+          ({ before, after, lessons } = globalThis.CourtyardCourse(locale.language));
+          if (outcome && currentTask()) outcome = evaluate(currentTask());
+          announcer.textContent = "";
+          render();
+          document.fonts?.ready.then(paintWires);
+        }
+        break;
       case "start": jump(continuePlace() || { page: "before" }); break;
       case "reveal":
         if (place.page === "ending" && !progress.revealedEnding) {
@@ -901,7 +919,7 @@
         input.pinArmed = !input.pinArmed;
         control.setAttribute("aria-pressed", String(input.pinArmed));
         if (input.pinArmed) {
-          announcer.textContent = "Choose where to place the pin.";
+          announcer.textContent = text("اختار المكان اللي عايز تحطّ فيه الدبوس.", "Choose where to place the pin.");
           screen.querySelector(".map-marker")?.focus({ preventScroll: true });
         }
         break;
@@ -914,7 +932,7 @@
       case "wire-device":
         if (input.wirePort !== null) connectWire(input.wirePort, value);
         else {
-          announcer.textContent = "Pick a task to wire up first.";
+          announcer.textContent = text("اختار طرف السلك الأول.", "Pick a task to wire up first.");
           keepFocus("wire-port");
         }
         break;

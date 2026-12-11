@@ -178,9 +178,9 @@
 .desk-logic .task-intro h1 { font-size: clamp(1.7rem, 2.9vw, 2.65rem); line-height: 1.12; }
 .log-sheet {
   position: relative; border: 1px solid var(--desk-line); border-radius: 5px; background: var(--paper-light);
-  padding: var(--desk-pad) var(--desk-pad) var(--desk-pad) calc(var(--desk-pad) + 12px);
+  padding: var(--desk-pad); padding-inline-start: calc(var(--desk-pad) + 12px);
 }
-.log-sheet::before { content: ""; position: absolute; inset: 0 auto 0 9px; inline-size: 4px; border-inline: 1px solid var(--desk-line); }
+.log-sheet::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 9px; inline-size: 4px; border-inline: 1px solid var(--desk-line); }
 .log-sheet > .visual-card { padding: 0 0 16px; border: none; border-bottom: 2px solid var(--desk-accent); border-radius: 0; background: transparent; }
 .log-sheet .visual-heading, .log-sheet .paper-tag, .log-sheet .tally-row > span, .log-sheet .chart-axis { font-family: var(--mono); }
 .log-sheet .visual-heading { font-size: .94rem; }
@@ -218,12 +218,12 @@
 .letter-exchange .messages-preview { padding: 0; min-block-size: 0; background: transparent; border: 0; }
 .letter-exchange .messages-head { border: 0; padding: 0; color: var(--desk-ink); }
 .letter-exchange .messages-head .reem-avatar { background: var(--desk-wash); }
-.letter-exchange .chat-bubble { display: table; margin: 6px 0 0 17px; padding: 10px 16px; border-color: var(--desk-line); background: var(--desk-wash); border-radius: 3px 17px 17px; font-size: .99rem; }
+.letter-exchange .chat-bubble { display: table; margin: 6px 0 0; margin-inline-start: 17px; padding: 10px 16px; border-color: var(--desk-line); background: var(--desk-wash); border-radius: 17px; border-start-start-radius: 3px; font-size: .99rem; }
 .letter-exchange .chat-reply { margin-inline-start: auto; background: var(--paper-light); border-radius: 17px 3px 17px 17px; }
 .letter-exchange .chat-wait { margin-inline-start: 20px; padding-block: 8px 0; }
-.letter-exchange .task-body { position: relative; max-inline-size: 640px; margin: 20px 0 0 auto; }
+.letter-exchange .task-body { position: relative; max-inline-size: 640px; margin-block-start: 20px; margin-inline-start: auto; }
 .letter-exchange .answer-option { border-radius: 16px 4px 16px 16px; color: var(--desk-ink); border-color: var(--desk-line); }
-.letter-exchange .match-row { grid-template-columns: minmax(0,1fr); gap: 5px; border: 0; border-left: 2px solid var(--desk-line); background: var(--card); border-radius: 0 12px 12px 0; }
+.letter-exchange .match-row { grid-template-columns: minmax(0,1fr); gap: 5px; border: 0; border-inline-start: 2px solid var(--desk-line); background: var(--card); border-radius: 12px; border-start-start-radius: 0; border-end-start-radius: 0; }
 .letter-exchange .match-row span { color: var(--desk-ink); font-weight: 620; }
 .letter-exchange .match-row select { border-color: var(--desk-line); background: var(--paper-light); }
 .letter-exchange .match-good { background: var(--good-paper); border-color: var(--good); }
@@ -264,6 +264,14 @@
 .media-dialog :is(.media-head h2, .film-transcript, .film-transcript summary) { color: var(--paper-light); }
 .media-dialog .film-transcript { border-block-start: 1px solid var(--line-strong); }
 .media-dialog .media-sources { color: var(--gold); }
+
+:root:lang(ar) :is(h1, h2, .eyebrow, .wordmark, .route-copy strong) { letter-spacing: normal; }
+:root:lang(ar) :is(.hero h1, .hero h1 > span, .play-layout h1, .route-picker h2, .notebook-head h2, .media-head h2) { line-height: 1.42; font-weight: 710; }
+:root:lang(ar) .hero h1 em { font: 540 .58em/1.4 Rubik, Tahoma, sans-serif; letter-spacing: normal; }
+:root:lang(ar) .hero h1 > span { margin-block-start: -.12em; letter-spacing: normal; }
+:root:lang(ar) .hero h1 > span::after { bottom: .16em; }
+:root:lang(ar) .task-intro .context { line-height: 1.72; }
+:root[dir="rtl"] .trail-stop:is(.trail-active, .trail-next) { box-shadow: inset -3px 0 var(--accent); }
 
 @media (min-width: 600px) {
   .route-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
