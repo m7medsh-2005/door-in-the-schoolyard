@@ -1,13 +1,3 @@
-وسائط «باب في نصّ الحوش»
-
-الباب والحوش والمخطط ومعمل التسجيل وشخصية ريم ومشاهد الفيديو مبنية للمشروع في Blender.
-الملف القابل للتعديل موجود في production/blender/courtyard.blend.
-
-صور الحوش تمثّل مكان القصة. فيديو المسح يوضّح الفكرة بنموذج تعليمي.
-صوت الجرس والورق والباب وإشارات التفاعل مؤثرات صوتية مركّبة للمشروع.
-
-ترخيص خط Rubik محفوظ في assets/fonts/Rubik-OFL.txt.
-
 Media for The Door in the Schoolyard
 
 The doorway, yard, map, recording lab, Reem, and video scenes were made for this project in Blender.

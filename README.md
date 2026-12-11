@@ -1,31 +1,35 @@
-# باب في نصّ الحوش
+# The Door in the Schoolyard
 
-حكاية تفاعلية للصف الرابع الابتدائي في وحدة «دور التكنولوجيا في حياتنا». الطالب يمشي مع ريم في بروفة، وست دروس لكل واحد طريقتان، ثم يعيد تجربة المهارات في بروفة المكتبة.
+An English-language Grade 4 story about technology in everyday life. Join Reem for an opening practice, six lessons with two ways to explore each one, and a final practice in the library.
 
-## التشغيل
+[Play the published story](https://m7medsh-2005.github.io/door-in-the-schoolyard/)
 
-العب [باب في نصّ الحوش](https://m7medsh-2005.github.io/door-in-the-schoolyard/) مباشرة من المتصفح.
+## Run locally
 
-افتح [index.html](index.html) في المتصفح. غيّر اللغة من أعلى الصفحة في أي وقت. اللغة والتقدّم بيتحفظوا في نفس المتصفح، والصور والصوت والفيديو ملفات محلية. لو بتشغّل معاينة محلية، شغّل الأمر التالي من جذر المشروع ثم افتح [المعاينة](http://127.0.0.1:4173/).
+Extract the whole ZIP and open [index.html](index.html) in a modern browser. The story, images, audio, videos, and captions work offline. Progress and sound settings are saved in the browser for the copy you open.
+
+For a local server, run this command from the project folder and open [the preview](http://127.0.0.1:4173/).
 
 ```powershell
 python -m http.server 4173 --bind 127.0.0.1
 ```
 
-## هيكل المشروع
+## Project structure
 
-| المكان | المحتوى |
+| Path | Contents |
 | --- | --- |
-| `index.html` | مدخل الموقع ومكوّناته العامة |
-| `src/content/` | نصوص الدروس، القرارات، الإجابات والتغذية الراجعة |
-| `src/game/` | حالة الرحلة، حفظ التقدّم، السحب والتوصيل |
-| `src/ui/` | عرض المشاهد، الهوية البصرية ومشغّل الوسائط |
-| `assets/images/` | صور الحوش والباب وريم ومعاينات المقاطع |
-| `assets/audio/` و`assets/video/` | المؤثرات الصوتية والفيديوهات الجاهزة للتشغيل |
-| `assets/fonts/` | خطوط Rubik وترخيصها |
-| `production/blender/` | مشاهد Blender القابلة للتعديل وسكربت بنائها |
-| `docs/` | السيناريو ومعلومات إنتاج الوسائط |
+| `index.html` | Entry point, navigation, notebook and video dialogs |
+| `src/content/lessons.js` | Story text, activities, answer keys and feedback |
+| `src/game/` | Lesson state, answers, saved progress and pointer input |
+| `src/ui/` | Scene templates and responsive styles |
+| `assets/images/` | Schoolyard, doorway, map, Reem and video posters |
+| `assets/audio/` and `assets/video/` | Local sound effects and the three clips |
+| `assets/fonts/` | Local Rubik fonts and their license |
+| `production/blender/` | Editable Blender scenes and the scene-building script |
+| `docs/` | Curriculum scenario and media credits |
 
-## تعديل مشاهد Blender
+The site uses HTML, CSS and vanilla JavaScript. GitHub Pages serves it from the root of the `main` branch.
 
-افتح `production/blender/courtyard.blend` في Blender 5.2. من قائمة المشاهد تقدر تفتح الباب القديم، الحوش الحالي، المسح، معمل التسجيل أو شخصية ريم. الخط الزمني فيه حركة الكاميرات، وفتح الباب، والمسح، وانتقال إشارة الصوت. الموقع يشغّل نسخ WebP وMP4 المصدّرة محليًا.
+## Edit the artwork
+
+Open `production/blender/courtyard.blend` in Blender. Use the scene menu to select the old doorway, the schoolyard, the fieldwork shot, the recording lab, or Reem. The timeline contains the camera, door, scan and signal animation. The site uses the exported WebP and MP4 files.

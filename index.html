@@ -1,41 +1,34 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8e8">
-  <meta name="description" content="ساعد ريم تكتشف مكان باب المدرسة القديم في حكاية تفاعلية عن التكنولوجيا للصف الرابع الابتدائي.">
-  <title>باب في نصّ الحوش</title>
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="Help Reem find the old school door in an interactive Grade 4 technology adventure.">
+  <title>The Door in the Schoolyard</title>
   <link rel="icon" href="assets/images/door-icon.png" type="image/png">
   <link rel="stylesheet" href="src/ui/styles.css">
   <link rel="stylesheet" href="src/ui/experience.css">
   <script src="src/content/lessons.js" defer></script>
-  <script src="src/ui/locale.js" defer></script>
   <script src="src/ui/scenes.js" defer></script>
   <script src="src/game/pointer.js" defer></script>
   <script src="src/game/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#scene" data-copy="skip">روح للمشهد</a>
+  <a class="skip-link" href="#scene">Skip to the story</a>
   <header class="site-head">
     <div class="shell head-inner">
       <a class="wordmark" href="#home" data-action="home">
         <span class="brand-icon" aria-hidden="true"><i></i></span>
-        <span data-copy="name">كراسة الحوش</span>
+        <span>Yard Notebook</span>
       </a>
       <div class="head-tools">
-        <div class="language-switch" role="group" aria-label="لغة الموقع" data-label="languages">
-          <button type="button" lang="ar" dir="rtl" data-action="language" data-value="ar" aria-pressed="true">عربي</button>
-          <button type="button" lang="en" dir="ltr" data-action="language" data-value="en" aria-label="English" aria-pressed="false">
-            <span class="language-full">English</span><span class="language-short" aria-hidden="true">EN</span>
-          </button>
-        </div>
-        <button class="sound-button" type="button" data-action="sound" aria-pressed="false" aria-label="أصوات التفاعل" data-label="sound">
-          <span class="icon icon-speaker" aria-hidden="true"></span><span class="sound-label">الصوت مقفول</span>
+        <button class="sound-button" type="button" data-action="sound" aria-pressed="false" aria-label="Sound effects">
+          <span class="icon icon-speaker" aria-hidden="true"></span><span class="sound-label">Sound off</span>
         </button>
-        <button class="notebook-button" type="button" data-action="notebook" aria-label="كراستي" data-label="notebook">
+        <button class="notebook-button" type="button" data-action="notebook" aria-label="My notebook">
           <span class="icon icon-book" aria-hidden="true"></span>
-          <span class="notebook-label" data-copy="notebook">كراستي</span>
+          <span class="notebook-label">My notebook</span>
           <span class="notebook-count" id="notebook-count" hidden></span>
         </button>
       </div>
@@ -44,8 +37,8 @@
 
   <main id="scene" tabindex="-1">
     <div id="screen"></div>
-    <nav class="trail shell" id="trail" aria-label="خريطة الرحلة" data-label="trail"></nav>
-    <noscript><p class="noscript shell">شغّل JavaScript في المتصفح عشان تكمل الحكاية. <span lang="en" dir="ltr">Turn on JavaScript in your browser to play.</span></p></noscript>
+    <nav class="trail shell" id="trail" aria-label="Adventure map"></nav>
+    <noscript><p class="noscript shell">Turn on JavaScript in your browser to play.</p></noscript>
   </main>
   <div class="visually-hidden" id="announcer" role="status" aria-live="polite"></div>
 
