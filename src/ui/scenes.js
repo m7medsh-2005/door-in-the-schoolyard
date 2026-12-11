@@ -50,6 +50,27 @@
     </button>`;
   }
 
+  function routeIcon(kind) {
+    return `<span class="route-icon route-${kind}" aria-hidden="true"><i></i></span>`;
+  }
+
+  function practiceDesk(task) {
+    if (task.type === "spot" || ["survey", "access", "devices", "flow"].includes(task.preview)) return "spatial";
+    if (task.preview === "message" || task.preview === "visitors") return "language";
+    return "logic";
+  }
+
+  function taskSheet(kind, { label, steps, title, context, visual, response, back }) {
+    const surface = { spatial: "atlas-bench", logic: "log-sheet", language: "letter-exchange" }[kind];
+    const meta = `<div class="task-top"><div class="desk-label">${routeIcon(kind)}<span>${html(label)}</span></div>${steps}</div>`;
+    return `<section class="play-layout task-page shell desk-${kind}">
+      <div class="task-board">
+        <header class="task-intro">${meta}${title}${context}</header>
+        <div class="${surface}">${visual}<div class="task-body">${response}</div></div>
+      </div>${back}
+    </section>`;
+  }
+
   function coverMedia(split) {
     return `<figure class="photo-board">
       <div class="photo-compare" id="photo-compare" style="--split:${split}%">
@@ -110,6 +131,7 @@
   function mapPanel(kind, task, input, outcome, completed) {
     const layer = input.layer || task?.defaultLayer || "surface";
     const markers = task?.markers || [];
+    const upperMarkerY = Math.min(...markers.map((marker) => marker.y));
     const hit = outcome ? input.choice : "";
     const arrival = kind === "visitors" && (outcome?.correct || completed);
     const emptyMap = kind === "library";
@@ -148,7 +170,7 @@
         ${illustration}${scan}
         ${arrival ? '<span class="walking-line" aria-hidden="true"></span><span class="yard-visitor" aria-hidden="true"></span>' : ""}
         ${markers.map(({ id, label, x, y, landmark }) => `
-          <button type="button" class="map-marker ${hit === id ? outcome.correct ? "map-solved" : "map-missed" : ""}"
+          <button type="button" class="map-marker ${markers.length > 1 && y === upperMarkerY ? "label-above" : ""} ${hit === id ? outcome.correct ? "map-solved" : "map-missed" : ""}"
             style="--pin-x:${x}%;--pin-y:${y}%" data-action="choice" data-value="${id}"
             data-drop="map"
             aria-label="${`On the map, ${html(label)}`}" aria-pressed="${input.choice === id}" ${outcome?.correct ? "disabled" : ""}>
@@ -385,5 +407,5 @@
     </aside>`;
   }
 
-  globalThis.CourtyardScenes = { html, getFilm, coverMedia, fieldBook, reemNote, sceneVisual };
+  globalThis.CourtyardScenes = { html, getFilm, coverMedia, fieldBook, reemNote, sceneVisual, routeIcon, practiceDesk, taskSheet };
 })();

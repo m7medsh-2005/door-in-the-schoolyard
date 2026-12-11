@@ -4,7 +4,7 @@
   const number = new Intl.NumberFormat("en").format;
   const percent = new Intl.NumberFormat("en", { style: "percent" }).format;
   const { before, after, lessons } = globalThis.CourtyardCourse();
-  const { html, getFilm, coverMedia, fieldBook, reemNote, sceneVisual } = globalThis.CourtyardScenes;
+  const { html, getFilm, coverMedia, fieldBook, reemNote, sceneVisual, routeIcon, practiceDesk, taskSheet } = globalThis.CourtyardScenes;
   const screen = document.querySelector("#screen");
   const trail = document.querySelector("#trail");
   const notebook = document.querySelector("#notebook");
@@ -189,23 +189,13 @@
     const resume = continuePlace();
     return `<section class="hero shell" aria-labelledby="story-title">
       <header class="hero-title">
-        <h1 id="story-title" tabindex="-1"><span>The Door in</span> <span>the Schoolyard</span></h1>
         ${eyebrow("Interactive story · Grade 4")}
+        <h1 id="story-title" tabindex="-1">The Door <em>in the</em> <span>Schoolyard</span></h1>
       </header>
-      <div class="story-book">
-        ${coverMedia(photoSplit)}
-        <div class="hero-launch">
-          <div class="hero-guide">
-            <img class="hero-reem" src="assets/images/reem.webp" width="290" height="480" alt="">
-            <blockquote class="hero-dialogue">
-              <span class="speaker-name">Reem</span>
-              <p>I found our old door in a photo. Why is its spot in the middle of today's soccer field?</p>
-            </blockquote>
-          </div>
-          <div class="hero-actions">
-            ${button("start", resume ? "Keep exploring" : "Start the adventure")}
-          </div>
-        </div>
+      <div class="photo-mount">${coverMedia(photoSplit)}</div>
+      <div class="hero-launch">
+        ${reemNote("I found our old door in a photo. Why is its spot in the middle of today's soccer field?")}
+        ${button("start", resume ? "Keep exploring" : "Start the adventure")}
       </div>
     </section>`;
   }
@@ -244,29 +234,30 @@
     const suggestion = recommended(lesson);
     const finished = lesson.routes.map((_, i) => finishedRoute(index, i));
     const stage = sceneVisual(lesson.visual, null, input, null, finished.some(Boolean));
-    return activityLayout(
-      `${eyebrow(`Lesson ${countText(index + 1, lessons.length)} · ${lesson.subject}`)}
+    return `<section class="lesson-hub play-layout shell theme-${lesson.theme}">
+       <div class="hub-intro">${eyebrow(`Lesson ${countText(index + 1, lessons.length)} · ${lesson.subject}`)}
        ${heading(lesson.title)}
        <p class="context">${html(lesson.setup)}</p>
        ${reemNote(lesson.reem)}
+       </div>
+       ${stage}
        <div class="route-picker">
          <h2 id="route-picker-title">${finished.every(Boolean) ? "Ways you tried" :
            finished.some(Boolean) ? "Try the other way" :
            "How do you want to start?"}</h2>
          <div class="route-list" role="group" aria-labelledby="route-picker-title">
-           ${lesson.routes.map((route, i) => `<button type="button" data-action="route" data-value="${i}" class="route-card route-card-${route.kind}">
-             <span class="route-icon route-${route.kind}" aria-hidden="true"></span>
+           ${lesson.routes.map((route, i) => `<button type="button" data-action="route" data-value="${i}" class="route-card desk-${route.kind}">
+             ${routeIcon(route.kind)}
              <span class="route-copy"><strong>${html(route.title)}</strong><small>${html(route.description)}</small></span>
              ${finished[i] ? `<span class="route-tag route-checked">Completed</span>` :
              suggestion === i && !finished.some(Boolean) ? `<span class="route-tag">Reem's pick</span>` : ""}
              <i class="button-arrow" aria-hidden="true"></i>
            </button>`).join("")}
          </div>
-       </div>
        ${finished.every(Boolean) ?
-         `<div class="play-actions">${button(progress.lessons[index].applied ? "show-reward" : "transfer", progress.lessons[index].applied ? "See your exhibit clue" : "Try a new challenge")}</div>` : ""}`,
-      stage, `lesson-hub theme-${lesson.theme}`
-    );
+         `<div class="play-actions">${button(progress.lessons[index].applied ? "show-reward" : "transfer", progress.lessons[index].applied ? "See your exhibit clue" : "Try a new challenge")}</div>` : ""}
+       </div>
+     </section>`;
   }
 
   function routeDone() {
@@ -275,7 +266,7 @@
     const other = place.route === 0 ? 1 : 0;
     const both = finishedRoute(index, other);
     return activityLayout(
-      `${eyebrow(both ? "Both ways completed" : "First way completed")}
+      `<div class="desk-label">${routeIcon(lesson.routes[place.route].kind)}<span>${both ? "Both ways completed" : "First way completed"}</span></div>
        ${heading(both ? "Try a new challenge" : "Ready to try the other way?")}
        <p class="context">${both ? "Use what you've learned to help Reem with one more task." :
          "Try both ways to unlock the challenge that earns your exhibit clue."}</p>
@@ -287,7 +278,7 @@
            button("route", "Try the other way", { value: other })}
          ${button("show-lesson", "Lesson choices", { primary: false, value: index })}
        </div>`,
-      sceneVisual(lesson.visual, null, input, null, true), `route-done theme-${lesson.theme}`
+      sceneVisual(lesson.visual, null, input, null, true), `route-done desk-${lesson.routes[place.route].kind}`
     );
   }
 
@@ -337,18 +328,19 @@
     const stage = `<aside class="visual-card report-card" aria-label="My practice results">
       ${scoreTicket("before")}${ending ? scoreTicket("after") : ""}
     </aside>`;
-    return activityLayout(
-      `${eyebrow(ending ? "Last page of the notebook" : "Notebook · Your result")}
+    return `<section class="play-layout score-page shell">
+      <header class="score-summary">${eyebrow(ending ? "Last page of the notebook" : "Notebook · Your result")}
         ${heading(ending ? "The exhibit is open!" : "You've finished the opening practice")}
         <p class="context">${ending ? "A visitor followed your arrow to the old doorstep. You tried those skills again in the library." :
           "Reem can suggest a way to start or show an example if you need one."}</p>
-        ${reemNote(line)}
+      </header>
+      <div class="score-spread">${stage}<div class="score-reflection">${reemNote(line)}
         ${ending && revisit ? `<p class="review-caption">${`You can retry “${html(revisit)}” from your notebook.`}</p>` : ""}
         <div class="play-actions">${ending ?
           button("notebook", "Open the exhibit notebook") + button("ending", "Back to the exhibit", { primary: false }) :
-          button("show-lesson", "Open the first lesson", { value: 0 })}</div>`,
-      stage, "score-page"
-    );
+          button("show-lesson", "Open the first lesson", { value: 0 })}</div>
+      </div></div>
+    </section>`;
   }
 
   function endingPage() {
@@ -597,21 +589,15 @@
       label = route.title;
       steps = smallProgress(index + 1, route.tasks.length, "Activity");
     }
-    return `<section class="play-layout task-page shell ${chapter ? "theme-" + chapter.theme : "theme-practice"}">
-      <div class="task-top">${eyebrow(label)}${steps}</div>
-      <div class="task-board">
-        <header class="task-intro">
-          ${heading(task.prompt)}
-          ${task.context ? `<p class="context">${html(task.context)}</p>` : ""}
-        </header>
-        ${sceneVisual(task.preview, task, input, outcome)}
-        <div class="task-body">
-          ${taskControl(task)}${feedback()}
-          <div class="task-footer">${guide(task, practice)}${taskActions(task, practice)}</div>
-        </div>
-      </div>
-      ${place.page === "route" ? `<button type="button" data-action="show-lesson" data-value="${place.lesson}" class="text-button">Back to lesson choices</button>` : ""}
-    </section>`;
+    const kind = place.page === "route" ? chapter.routes[place.route].kind : practiceDesk(task);
+    return taskSheet(kind, {
+      label, steps, title: heading(task.prompt),
+      // Message previews already show this exact context as Reem's opening message.
+      context: task.context && task.preview !== "message" ? `<p class="context">${html(task.context)}</p>` : "",
+      visual: sceneVisual(task.preview, task, input, outcome),
+      response: `${taskControl(task)}${feedback()}<div class="task-footer">${guide(task, practice)}${taskActions(task, practice)}</div>`,
+      back: place.page === "route" ? `<button type="button" data-action="show-lesson" data-value="${place.lesson}" class="text-button">Back to lesson choices</button>` : ""
+    });
   }
 
   function trailStops() {
