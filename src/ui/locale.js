@@ -21,7 +21,7 @@
     notebook: ["كراستي", "My notebook"],
     languages: ["لغة الموقع", "Site language"],
     sound: ["أصوات التفاعل", "Sound effects"],
-    trail: ["طريق المعرض", "Exhibit trail"]
+    trail: ["خريطة الرحلة", "Adventure map"]
   };
 
   function apply() {

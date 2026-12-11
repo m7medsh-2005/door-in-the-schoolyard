@@ -188,15 +188,25 @@
   function landing() {
     const resume = continuePlace();
     return `<section class="hero shell">
-      <div class="hero-copy">
-        ${eyebrow(text("تكنولوجيا المعلومات · رابع ابتدائي", "ICT · Grade 4"))}
-        <h1 tabindex="-1"><span>${text("باب في", "The Door in")}</span> <span>${text("نصّ الحوش", "the Schoolyard")}<span class="title-dot" aria-hidden="true">.</span></span></h1>
-        <p class="hero-lead">${text("ريم لقت صورة لباب المدرسة القديم. مكانه على الخريطة طلع في نصّ ملعب الكورة. ساعدها تعرف إزاي وصل هناك.", "Reem found a photo of the old school door. On today's map, it lands in the middle of the soccer field. Help her find out why.")}</p>
-        <div class="hero-actions">
-          ${button("start", resume ? text("كمّل الحكاية", "Continue the story") : text("ابدأ الحكاية", "Start the story"))}
+      <header class="hero-title">
+        ${eyebrow(text("حكاية تفاعلية · رابع ابتدائي", "Interactive story · Grade 4"))}
+        <h1 tabindex="-1"><span>${text("باب في", "The Door in")}</span> <span>${text("نصّ الحوش", "the Schoolyard")}</span></h1>
+      </header>
+      <div class="story-book">
+        ${coverMedia(photoSplit)}
+        <div class="hero-launch">
+          <div class="hero-guide">
+            <img class="hero-reem" src="assets/images/reem.webp" alt="">
+            <div class="hero-dialogue">
+              <span class="speaker-name">${text("ريم", "Reem")}</span>
+              <p>${text("لقيت صورة للباب القديم. إزاي مكانه دلوقتي في نصّ الملعب؟", "I found our old door in a photo. Why is its spot in the middle of today's soccer field?")}</p>
+            </div>
+          </div>
+          <div class="hero-actions">
+            ${button("start", resume ? text("كمّل المغامرة", "Keep exploring") : text("ابدأ المغامرة", "Start the adventure"))}
+          </div>
         </div>
       </div>
-      ${coverMedia(photoSplit)}
     </section>`;
   }
 
@@ -239,14 +249,19 @@
        ${heading(lesson.title)}
        <p class="context">${html(lesson.setup)}</p>
        ${reemNote(lesson.reem)}
-       <div class="route-list" aria-label="${text("طرق الدرس", "Ways to play this lesson")}">
-         ${lesson.routes.map((route, i) => `<button type="button" data-action="route" data-value="${i}" class="route-card">
-           <span class="route-icon route-${route.kind}" aria-hidden="true"></span>
-           <span><strong>${html(route.title)}</strong><small>${html(route.description)}</small></span>
-           ${finished[i] ? `<span class="route-tag route-checked">${text("اتجرّبت", "Completed")}</span>` :
-           suggestion === i && !finished.some(Boolean) ? `<span class="route-tag">${text("اقتراح ريم", "Reem's pick")}</span>` : ""}
-           <i class="button-arrow" aria-hidden="true"></i>
-         </button>`).join("")}
+       <div class="route-picker">
+         <h2 id="route-picker-title">${finished.every(Boolean) ? text("طرق جرّبتها", "Ways you tried") :
+           finished.some(Boolean) ? text("جرّب الطريقة التانية", "Try the other way") :
+           text("تحب تبدأ بإيه؟", "How do you want to start?")}</h2>
+         <div class="route-list" role="group" aria-labelledby="route-picker-title">
+           ${lesson.routes.map((route, i) => `<button type="button" data-action="route" data-value="${i}" class="route-card route-card-${route.kind}">
+             <span class="route-icon route-${route.kind}" aria-hidden="true"></span>
+             <span class="route-copy"><strong>${html(route.title)}</strong><small>${html(route.description)}</small></span>
+             ${finished[i] ? `<span class="route-tag route-checked">${text("اتجرّبت", "Completed")}</span>` :
+             suggestion === i && !finished.some(Boolean) ? `<span class="route-tag">${text("اقتراح ريم", "Reem's pick")}</span>` : ""}
+             <i class="button-arrow" aria-hidden="true"></i>
+           </button>`).join("")}
+         </div>
        </div>
        ${finished.every(Boolean) ?
          `<div class="play-actions">${button(progress.lessons[index].applied ? "show-reward" : "transfer", progress.lessons[index].applied ? text("شوف دليل المعرض", "See your exhibit clue") : text("جرّب موقف جديد", "Try a new challenge"))}</div>` : ""}`,
@@ -261,8 +276,9 @@
     const both = finishedRoute(index, other);
     return activityLayout(
       `${eyebrow(both ? text("جرّبت الطريقتين", "Both ways completed") : text("جرّبت الطريقة الأولى", "First way completed"))}
-       ${heading(both ? text("جرّب موقف جديد", "Try a new challenge") : text("الدليل اتحفِظ في الكراسة", "Clue saved in your notebook"))}
-       <p class="context">${html(both ? text("ريم جهّزت موقف صغير تستخدم فيه اللي جرّبته.", "Use what you've learned to help Reem with one more task.") : lesson.reward)}</p>
+       ${heading(both ? text("جرّب موقف جديد", "Try a new challenge") : text("جاهز للطريقة التانية؟", "Ready to try the other way?"))}
+       <p class="context">${both ? text("ريم جهّزت موقف صغير تستخدم فيه اللي جرّبته.", "Use what you've learned to help Reem with one more task.") :
+         text("بعد الطريقة التانية هيفتح لك تحدّي صغير عشان تجمع دليل المعرض.", "Try both ways to unlock the challenge that earns your exhibit clue.")}</p>
        ${reemNote(both ? text("خلّينا نشوف هنستخدم اللي لقيناه في حتة تانية إزاي.", "Let's see where else we can use what we found.") :
          text(`المرة دي هنفتح «${lesson.routes[other].title}».`, `This time we'll try “${lesson.routes[other].title}.”`))}
        <div class="play-actions">
@@ -279,7 +295,7 @@
     const index = place.lesson;
     const lesson = lessons[index];
     return activityLayout(
-      `${eyebrow(text(`${countText(index + 1, lessons.length)} دروس · اكتمل الدرس`, `Lesson complete · ${countText(index + 1, lessons.length)}`))}
+      `<p class="clue-earned"><span aria-hidden="true">✓</span>${text("الدليل دخل كراستك!", "Clue added to your notebook!")}</p>
         ${heading(lesson.evidence)}
         <p class="context">${html(lesson.reward)}</p>
         ${reemNote(lesson.bridge)}
@@ -529,7 +545,11 @@
     return `<div class="guide">
       ${autoHint && !outcome ? `<p class="starter-cue">${html(text(...starter[task.type]))}</p>` : ""}
       <details id="task-guide" ${showExample ? "open" : ""}>
-        <summary>${text("ساعديني يا ريم", "Ask Reem for a hint")}</summary><p>${html(task.hint)}</p>
+        <summary>
+          <span class="reem-avatar" aria-hidden="true"><img src="assets/images/reem.webp" alt=""></span>
+          ${text("ساعديني يا ريم", "Ask Reem for a hint")}
+        </summary>
+        <p>${html(task.hint)}</p>
       </details>
     </div>`;
   }
@@ -579,16 +599,19 @@
       steps = smallProgress(index + 1, route.tasks.length, text("نشاط", "Activity"));
     }
     return `<section class="play-layout task-page shell ${chapter ? "theme-" + chapter.theme : "theme-practice"}">
-      <div class="task-intro">
-        <div class="task-top">${eyebrow(label)}${steps}</div>
-        ${heading(task.prompt)}
-        ${task.context ? `<p class="context">${html(task.context)}</p>` : ""}
+      <div class="task-top">${eyebrow(label)}${steps}</div>
+      <div class="task-board">
+        <header class="task-intro">
+          ${heading(task.prompt)}
+          ${task.context ? `<p class="context">${html(task.context)}</p>` : ""}
+        </header>
+        ${sceneVisual(task.preview, task, input, outcome)}
+        <div class="task-body">
+          ${taskControl(task)}${feedback()}
+          <div class="task-footer">${guide(task, practice)}${taskActions(task, practice)}</div>
+        </div>
       </div>
-      ${sceneVisual(task.preview, task, input, outcome)}
-      <div class="task-body">
-        ${taskControl(task)}${feedback()}${guide(task, practice)}${taskActions(task, practice)}
-        ${place.page === "route" ? `<button type="button" data-action="show-lesson" data-value="${place.lesson}" class="text-button">${text("ارجع لطرق الدرس", "Back to lesson choices")}</button>` : ""}
-      </div>
+      ${place.page === "route" ? `<button type="button" data-action="show-lesson" data-value="${place.lesson}" class="text-button">${text("ارجع لطرق الدرس", "Back to lesson choices")}</button>` : ""}
     </section>`;
   }
 
@@ -604,15 +627,41 @@
       })),
       { label: text("المعرض", "Exhibit"), value: "ending", open: exhibitionReady(), complete: isDone("after"), icon: "finish" }
     ];
-    trail.innerHTML = `<div class="trail-head"><h2>${text("طريق المعرض", "Exhibit trail")}</h2>
-      <span>${countText(lessonDone(), lessons.length)} ${text("دروس", "lessons")}</span></div>
-      <ol class="trail-stops">${stops.map((stop, index) => `<li>
+    const home = place.page === "home";
+    const expanded = trail.querySelector("details")?.open;
+    const title = text("خريطة الرحلة", "Adventure map");
+    const count = `<span class="trail-count">${countText(lessonDone(), lessons.length)} ${text("أدلة", "clues")}</span>`;
+    const missions = {
+      start: ["حضّر كراستك", "Get ready"],
+      survey: ["دوّر على الباب", "Find the door"],
+      devices: ["وصّل الأجهزة", "Wire the exhibit"],
+      systems: ["اكتب اللوحة", "Make a sign"],
+      access: ["ساعد الزوّار", "Help visitors"],
+      trouble: ["صلّح الشاشة", "Fix the screen"],
+      data: ["ثبّت السهم", "Place the arrow"],
+      finish: ["افتح المعرض", "Open the exhibit"]
+    };
+    const list = `<ol class="trail-stops">${stops.map((stop, index) => {
+      const label = home ? text(...missions[stop.icon]) : stop.label;
+      return `<li>
         <button type="button" class="trail-stop stop-${stop.icon} ${stop.complete ? "trail-complete" : ""} ${current === index ? "trail-active" : ""}"
           data-action="trail" data-value="${stop.value}" ${stop.open ? "" : "disabled"}
-          ${current === index ? 'aria-current="step"' : ""} ${stop.complete ? `aria-label="${html(stop.label)}${text("، اكتمل", ", completed")}"` : ""}>
-          <span class="trail-dot" aria-hidden="true"><i class="trail-icon trail-${stop.icon}"></i></span>
-          <span>${html(stop.label)}</span>
-        </button></li>`).join("")}</ol>`;
+          ${current === index ? 'aria-current="step"' : ""}
+          ${stop.complete ? `aria-label="${html(label)}${text("، اكتملت", ", completed")}"` : ""}>
+          <span class="trail-dot" aria-hidden="true">
+            ${stop.complete ? '<b class="trail-tick">✓</b>' : `<i class="trail-icon trail-${stop.icon}"></i>`}
+            ${stop.open ? "" : '<i class="trail-lock"></i>'}
+          </span>
+          <span class="trail-label">${html(label)}</span>
+        </button></li>`;
+    }).join("")}</ol>`;
+    trail.classList.toggle("trail-home", home);
+    trail.innerHTML = home ?
+      `<div class="trail-head"><h2><i class="icon icon-map" aria-hidden="true"></i>${title}</h2>${count}</div>${list}` :
+      `<details${expanded ? " open" : ""}>
+        <summary class="trail-head"><span class="trail-title"><i class="icon icon-map" aria-hidden="true"></i>${title}</span>${count}</summary>
+        ${list}
+      </details>`;
   }
 
   function render() {

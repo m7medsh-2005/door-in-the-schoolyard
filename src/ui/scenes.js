@@ -79,16 +79,12 @@
         </div>
         <figcaption class="photo-dock">
           <label class="compare-control">
-            <span>${text("اسحب عشان تقارن اللقطتين", "Slide to compare")}</span>
+            <span>${text("حرّك عشان تقارن", "Slide to compare")}</span>
             <input type="range" id="photo-range" min="8" max="92" value="${split}">
           </label>
-          ${clipLink("opening", text("فيديو البداية", "Watch the intro"))}
+          ${clipLink("opening", text("شوف الفيديو", "Watch the intro"))}
         </figcaption>
       </figure>
-      <div class="field-remark">
-        <span class="reem-avatar"><img src="assets/images/reem.webp" alt=""></span>
-        <div><span>${text("ريم", "Reem")}</span><p>${text("«مكان الباب على خطّ نصّ الملعب؟»", "“How did the door end up there?”")}</p></div>
-      </div>
     </div>`;
   }
 
@@ -164,6 +160,8 @@
       bell: [text("لقطة الجرس", "Bell photo"), text("جرس معلّق فوق درجات طالعة ناحية اليمين", "A bell above steps that rise to the right"), "stairs"],
       shelf: [text("لقطة رفّ الصور", "Shelf photo"), text("رفّ عليه صور وجنبه شباك بأربع ضلف", "A photo shelf beside a four-pane window"), "window"]
     }[task.reference];
+    const showPin = markers.length > 0 && !outcome?.correct;
+    const showBell = task?.reference === "bell";
 
     return `${tabsMarkup}
       <div class="${sceneClass}" dir="ltr">
@@ -184,15 +182,15 @@
         ${(completed && ["survey", "yard", "visitors"].includes(kind)) || (kind === "survey" && hit === "gps") ?
           '<span class="fixed-marker" aria-hidden="true"></span>' : ""}
       </div>
-      ${markers.length && !outcome?.correct ? `<div class="map-tools">
-        <button class="evidence-token" type="button" data-drag="map" data-action="arm-pin" aria-pressed="${Boolean(input.pinArmed)}">
+      ${showPin || showBell ? `<div class="map-tools">
+        ${showPin ? `<button class="evidence-token" type="button" data-drag="map" data-action="arm-pin" aria-pressed="${Boolean(input.pinArmed)}">
           <span class="pin-dot" aria-hidden="true"></span>${text("دبوس المكان", "Map pin")}
-        </button>
-        <p>${text("اسحب الدبوس للخريطة أو اختار علامة.", "Drag the pin or tap a landmark.")}</p>
+        </button>` : ""}
+        ${showBell ? `<button type="button" class="sound-sample" data-action="listen-bell">
+          <span class="icon icon-speaker" aria-hidden="true"></span>${text("اسمع الجرس", "Listen to the bell")}
+        </button>` : ""}
+        ${showPin ? `<p>${text("اسحب الدبوس للخريطة أو اختار علامة.", "Drag the pin or tap a landmark.")}</p>` : ""}
       </div>` : ""}
-      ${task?.reference === "bell" ? `<button type="button" class="sound-sample" data-action="listen-bell">
-        <span class="icon icon-speaker" aria-hidden="true"></span>${text("اسمع الجرس", "Listen to the bell")}
-      </button>` : ""}
       ${scanCaption && kind === "survey" ? `<p class="preview-detail">${scanCaption}</p>` : ""}`;
   }
 
